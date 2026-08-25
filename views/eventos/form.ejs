@@ -1,0 +1,79 @@
+<%- include('../partials/header') %>
+
+<div class="pagina-titulo">
+  <div>
+    <h1><%= evento ? 'Editar evento' : 'Novo evento' %></h1>
+    <p class="subtitulo"><%= evento ? 'Atualize as informações do seu evento.' : 'Preencha os dados para publicar um novo evento.' %></p>
+  </div>
+</div>
+
+<div class="cartao-formulario">
+  <form
+    action="<%= evento ? '/eventos/' + evento.id + '?_method=PUT' : '/eventos' %>"
+    method="POST"
+  >
+    <div class="campo">
+      <label for="titulo">Título do evento *</label>
+      <input type="text" id="titulo" name="titulo" required maxlength="160"
+        value="<%= evento ? evento.titulo : '' %>" placeholder="Ex: Semana de Tecnologia 2026" />
+    </div>
+
+    <div class="campo">
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" name="descricao" placeholder="Conte mais sobre o evento..."><%= evento ? evento.descricao || '' : '' %></textarea>
+    </div>
+
+    <div class="campo">
+      <label for="local_evento">Local</label>
+      <input type="text" id="local_evento" name="local_evento" maxlength="200"
+        value="<%= evento ? evento.local_evento || '' : '' %>" placeholder="Ex: Auditório Central" />
+    </div>
+
+    <div class="linha-campos">
+      <div class="campo">
+        <label for="data_inicio">Data e hora de início *</label>
+        <input type="datetime-local" id="data_inicio" name="data_inicio" required
+          value="<%= evento ? new Date(evento.data_inicio).toISOString().slice(0,16) : '' %>" />
+      </div>
+      <div class="campo">
+        <label for="data_fim">Data e hora de término</label>
+        <input type="datetime-local" id="data_fim" name="data_fim"
+          value="<%= evento && evento.data_fim ? new Date(evento.data_fim).toISOString().slice(0,16) : '' %>" />
+      </div>
+    </div>
+
+    <div class="linha-campos">
+      <div class="campo">
+        <label for="categoria">Categoria</label>
+        <input type="text" id="categoria" name="categoria" maxlength="80"
+          value="<%= evento ? evento.categoria || '' : '' %>" placeholder="Ex: Tecnologia" />
+      </div>
+      <div class="campo">
+        <label for="capacidade_maxima">Capacidade máxima</label>
+        <input type="number" id="capacidade_maxima" name="capacidade_maxima" min="0"
+          value="<%= evento ? evento.capacidade_maxima : 0 %>" />
+        <p class="dica">Use 0 para vagas ilimitadas.</p>
+      </div>
+    </div>
+
+    <div class="campo">
+      <label for="status">Status</label>
+      <select id="status" name="status">
+        <% const statusAtual = evento ? evento.status : 'publicado'; %>
+        <option value="publicado" <%= statusAtual === 'publicado' ? 'selected' : '' %>>Publicado</option>
+        <option value="rascunho" <%= statusAtual === 'rascunho' ? 'selected' : '' %>>Rascunho</option>
+        <option value="cancelado" <%= statusAtual === 'cancelado' ? 'selected' : '' %>>Cancelado</option>
+        <option value="encerrado" <%= statusAtual === 'encerrado' ? 'selected' : '' %>>Encerrado</option>
+      </select>
+    </div>
+
+    <div class="form-acoes">
+      <button type="submit" class="botao botao-primario">
+        <%= evento ? 'Salvar alterações' : 'Publicar evento' %>
+      </button>
+      <a href="/eventos/painel" class="botao botao-secundario">Cancelar</a>
+    </div>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

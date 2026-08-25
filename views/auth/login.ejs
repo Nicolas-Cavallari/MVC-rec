@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar · EventHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="pagina-auth">
+    <div class="cartao-auth">
+      <div class="logo"><span class="logo-icone">🎟️</span> EventHub</div>
+
+      <% if (typeof mensagensErro !== 'undefined' && mensagensErro.length) { %>
+        <% mensagensErro.forEach(function(msg) { %>
+          <div class="alerta alerta-erro">⚠️ <%= msg %></div>
+        <% }) %>
+      <% } %>
+      <% if (typeof mensagensSucesso !== 'undefined' && mensagensSucesso.length) { %>
+        <% mensagensSucesso.forEach(function(msg) { %>
+          <div class="alerta alerta-sucesso">✅ <%= msg %></div>
+        <% }) %>
+      <% } %>
+
+      <form action="/auth/login" method="POST">
+        <div class="campo">
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required placeholder="voce@exemplo.com" />
+        </div>
+        <div class="campo">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" name="senha" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="botao botao-primario botao-bloco">Entrar</button>
+      </form>
+
+      <p class="link-alternativo">Ainda não tem conta? <a href="/auth/cadastro">Criar conta</a></p>
+    </div>
+  </div>
+</body>
+</html>

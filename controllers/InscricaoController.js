@@ -1,0 +1,68 @@
+const InscricaoModel = require('../models/InscricaoModel');
+const EventoModel = require('../models/EventoModel');
+
+const InscricaoController = {
+  /**
+   * Inscreve o participante logado em um evento, respeitando a
+   * capacidade máxima quando configurada (> 0).
+   * @async
+   * @throws {Error}
+   */
+  async inscrever(req, res) {
+    try {
+      const evento = await EventoModel.buscarPorId(req.params.id);
+      if (!evento || evento.status !== 'publicado') {
+        req.flash('erro', 'Este evento não está disponível para inscrições.');
+        return res.redirect('/eventos');
+      }
+
+      if (evento.capacidade_maxima > 0 && evento.total_inscritos >= evento.capacidade_maxima) {
+        req.flash('erro', 'Este evento atingiu a capacidade máxima de inscritos.');
+        return res.redirect(`/eventos/${evento.id}`);
+      }
+
+      await InscricaoModel.criar(evento.id, req.session.usuario.id);
+      req.flash('sucesso', 'Inscrição confirmada com sucesso!');
+      res.redirect(`/eventos/${evento.id}`);
+    } catch (erro) {
+      console.error('Erro ao inscrever participante:', erro.message);
+      req.flash('erro', 'Não foi possível concluir sua inscrição.');
+      res.redirect(`/eventos/${req.params.id}`);
+    }
+  },
+
+  /**
+   * Cancela a inscrição do participante logado em um evento.
+   * @async
+   * @throws {Error}
+   */
+  async cancelar(req, res) {
+    try {
+      await InscricaoModel.cancelar(req.params.id, req.session.usuario.id);
+      req.flash('sucesso', 'Inscrição cancelada.');
+      res.redirect(`/eventos/${req.params.id}`);
+    } catch (erro) {
+      console.error('Erro ao cancelar inscrição:', erro.message);
+      req.flash('erro', 'Não foi possível cancelar sua inscrição.');
+      res.redirect(`/eventos/${req.params.id}`);
+    }
+  },
+
+  /**
+   * Lista as inscrições do participante logado ("Minhas inscrições").
+   * @async
+   * @throws {Error}
+   */
+  async minhasInscricoes(req, res) {
+    try {
+      const inscricoes = await InscricaoModel.listarPorParticipante(req.session.usuario.id);
+      res.render('eventos/minhas-inscricoes', { titulo: 'Minhas inscrições', inscricoes });
+    } catch (erro) {
+      console.error('Erro ao listar inscrições:', erro.message);
+      req.flash('erro', 'Não foi possível carregar suas inscrições.');
+      res.render('eventos/minhas-inscricoes', { titulo: 'Minhas inscrições', inscricoes: [] });
+    }
+  }
+};
+
+module.exports = InscricaoController;

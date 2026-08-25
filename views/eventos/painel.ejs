@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+<div class="pagina-titulo">
+  <div>
+    <h1>Meu painel</h1>
+    <p class="subtitulo">Gerencie os eventos que você organiza.</p>
+  </div>
+  <a href="/eventos/novo" class="botao botao-primario">+ Novo evento</a>
+</div>
+
+<% if (eventos.length === 0) { %>
+  <div class="estado-vazio">
+    <div class="icone-vazio">📋</div>
+    <h3>Você ainda não criou nenhum evento</h3>
+    <p>Comece criando seu primeiro evento para receber inscrições.</p>
+    <a href="/eventos/novo" class="botao botao-primario" style="margin-top:14px;">Criar meu primeiro evento</a>
+  </div>
+<% } else { %>
+  <div class="tabela-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Evento</th>
+          <th>Data</th>
+          <th>Status</th>
+          <th>Inscritos</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% eventos.forEach(function(evento) { %>
+          <tr>
+            <td><strong><%= evento.titulo %></strong></td>
+            <td><%= new Date(evento.data_inicio).toLocaleDateString('pt-BR') %></td>
+            <td><span class="badge badge-<%= evento.status %>"><%= evento.status %></span></td>
+            <td><%= evento.total_inscritos %><%= evento.capacidade_maxima > 0 ? ' / ' + evento.capacidade_maxima : '' %></td>
+            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+              <a href="/eventos/<%= evento.id %>" class="botao botao-secundario botao-pequeno">Ver</a>
+              <a href="/eventos/<%= evento.id %>/editar" class="botao botao-secundario botao-pequeno">Editar</a>
+              <a href="/eventos/<%= evento.id %>/inscritos" class="botao botao-secundario botao-pequeno">Inscritos</a>
+              <form action="/eventos/<%= evento.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Tem certeza que deseja remover este evento?');">
+                <button type="submit" class="botao botao-perigo botao-pequeno">Remover</button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

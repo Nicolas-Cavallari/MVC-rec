@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+
+<div class="pagina-titulo">
+  <div>
+    <h1>Minhas inscrições</h1>
+    <p class="subtitulo">Eventos em que você confirmou presença.</p>
+  </div>
+</div>
+
+<% if (inscricoes.length === 0) { %>
+  <div class="estado-vazio">
+    <div class="icone-vazio">🎫</div>
+    <h3>Você ainda não se inscreveu em nenhum evento</h3>
+    <p>Explore os eventos disponíveis e garanta sua vaga.</p>
+    <a href="/eventos" class="botao botao-primario" style="margin-top:14px;">Ver eventos</a>
+  </div>
+<% } else { %>
+  <div class="grade-eventos">
+    <% inscricoes.forEach(function(i) { %>
+      <a href="/eventos/<%= i.evento_id %>" class="card-evento">
+        <div class="card-evento-capa">✅</div>
+        <div class="card-evento-corpo">
+          <span class="badge badge-<%= i.status_evento %>"><%= i.status_evento %></span>
+          <h3 class="card-evento-titulo"><%= i.titulo %></h3>
+          <div class="card-evento-meta">
+            <span>📅 <%= new Date(i.data_inicio).toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }) %></span>
+            <% if (i.local_evento) { %><span>📍 <%= i.local_evento %></span><% } %>
+          </div>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

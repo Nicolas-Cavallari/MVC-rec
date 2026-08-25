@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= titulo %> · EventHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <a href="/eventos" class="logo">
+        <span class="logo-icone">🎟️</span> EventHub
+      </a>
+      <nav class="nav">
+        <a class="nav-link" href="/eventos">Eventos</a>
+        <% if (usuarioLogado) { %>
+          <% if (usuarioLogado.papel === 'organizador') { %>
+            <a class="nav-link" href="/eventos/painel">Meu painel</a>
+            <a class="nav-link" href="/eventos/novo">+ Novo evento</a>
+          <% } else { %>
+            <a class="nav-link" href="/eventos/minhas-inscricoes">Minhas inscrições</a>
+          <% } %>
+          <div class="pill-usuario">
+            <span class="avatar"><%= usuarioLogado.nome.charAt(0).toUpperCase() %></span>
+            <span><%= usuarioLogado.nome %></span>
+            <form action="/auth/logout" method="POST" style="margin:0;">
+              <button type="submit" class="botao botao-secundario botao-pequeno">Sair</button>
+            </form>
+          </div>
+        <% } else { %>
+          <a class="nav-link" href="/auth/login">Entrar</a>
+          <a class="botao botao-primario botao-pequeno" href="/auth/cadastro">Criar conta</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <% if (typeof mensagensErro !== 'undefined' && mensagensErro.length) { %>
+      <% mensagensErro.forEach(function(msg) { %>
+        <div class="alerta alerta-erro">⚠️ <%= msg %></div>
+      <% }) %>
+    <% } %>
+    <% if (typeof mensagensSucesso !== 'undefined' && mensagensSucesso.length) { %>
+      <% mensagensSucesso.forEach(function(msg) { %>
+        <div class="alerta alerta-sucesso">✅ <%= msg %></div>
+      <% }) %>
+    <% } %>

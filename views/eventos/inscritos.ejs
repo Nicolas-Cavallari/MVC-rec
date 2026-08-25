@@ -1,0 +1,37 @@
+<%- include('../partials/header') %>
+
+<div class="pagina-titulo">
+  <div>
+    <h1>Inscritos</h1>
+    <p class="subtitulo">Evento: <strong><%= evento.titulo %></strong></p>
+  </div>
+  <a href="/eventos/<%= evento.id %>" class="botao botao-secundario">← Voltar ao evento</a>
+</div>
+
+<% if (participantes.length === 0) { %>
+  <div class="estado-vazio">
+    <div class="icone-vazio">🙋</div>
+    <h3>Ainda não há inscritos</h3>
+    <p>Assim que participantes se inscreverem, eles aparecerão aqui.</p>
+  </div>
+<% } else { %>
+  <div class="tabela-wrapper">
+    <table>
+      <thead>
+        <tr><th>Nome</th><th>E-mail</th><th>Inscrito em</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <% participantes.forEach(function(p) { %>
+          <tr>
+            <td><%= p.nome %></td>
+            <td><%= p.email %></td>
+            <td><%= new Date(p.inscrito_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) %></td>
+            <td><span class="badge badge-publicado"><%= p.status %></span></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>

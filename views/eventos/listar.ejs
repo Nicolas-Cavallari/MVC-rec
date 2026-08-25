@@ -1,0 +1,55 @@
+<%- include('../partials/header') %>
+
+<div class="pagina-titulo">
+  <div>
+    <h1>Eventos disponíveis</h1>
+    <p class="subtitulo">Encontre e inscreva-se nos próximos eventos acadêmicos e corporativos.</p>
+  </div>
+</div>
+
+<form class="filtros" method="GET" action="/eventos">
+  <input type="text" name="busca" placeholder="Buscar por título ou descrição..." value="<%= filtroBusca %>" />
+  <select name="categoria">
+    <option value="">Todas as categorias</option>
+    <% categorias.forEach(function(cat) { %>
+      <option value="<%= cat %>" <%= filtroCategoria === cat ? 'selected' : '' %>><%= cat %></option>
+    <% }) %>
+  </select>
+  <button type="submit" class="botao botao-primario">Filtrar</button>
+  <% if (filtroBusca || filtroCategoria) { %>
+    <a href="/eventos" class="botao botao-secundario">Limpar</a>
+  <% } %>
+</form>
+
+<% if (eventos.length === 0) { %>
+  <div class="estado-vazio">
+    <div class="icone-vazio">🗓️</div>
+    <h3>Nenhum evento encontrado</h3>
+    <p>Tente ajustar os filtros de busca ou volte mais tarde.</p>
+  </div>
+<% } else { %>
+  <div class="grade-eventos">
+    <% eventos.forEach(function(evento) { %>
+      <a href="/eventos/<%= evento.id %>" class="card-evento">
+        <div class="card-evento-capa">🎫</div>
+        <div class="card-evento-corpo">
+          <% if (evento.categoria) { %>
+            <span class="badge badge-categoria"><%= evento.categoria %></span>
+          <% } %>
+          <h3 class="card-evento-titulo"><%= evento.titulo %></h3>
+          <div class="card-evento-meta">
+            <span>📅 <%= new Date(evento.data_inicio).toLocaleString('pt-BR', { dateStyle: 'medium', timeStyle: 'short' }) %></span>
+            <% if (evento.local_evento) { %><span>📍 <%= evento.local_evento %></span><% } %>
+            <span>👥 <%= evento.total_inscritos %><%= evento.capacidade_maxima > 0 ? ' / ' + evento.capacidade_maxima : '' %> inscritos</span>
+          </div>
+          <div class="card-evento-rodape">
+            <span style="font-size:0.82rem;color:var(--cor-texto-suave);">por <%= evento.organizador_nome %></span>
+            <span class="botao botao-secundario botao-pequeno">Ver detalhes</span>
+          </div>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('../partials/footer') %>
