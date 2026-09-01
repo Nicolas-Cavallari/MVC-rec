@@ -6,7 +6,10 @@ const InscricaoController = {
    * Inscreve o participante logado em um evento, respeitando a
    * capacidade máxima quando configurada (> 0).
    * @async
-   * @throws {Error}
+   * @param {import('express').Request} req - Requisição HTTP; usa req.params.id e req.session.usuario.
+   * @param {import('express').Response} res - Resposta HTTP; redireciona conforme o resultado.
+   * @returns {Promise<void>} Não retorna valor; encerra a requisição com um redirecionamento.
+   * @throws {Error} Repassado ao catch interno; não propaga para o middleware global.
    */
   async inscrever(req, res) {
     try {
@@ -34,7 +37,10 @@ const InscricaoController = {
   /**
    * Cancela a inscrição do participante logado em um evento.
    * @async
-   * @throws {Error}
+   * @param {import('express').Request} req - Requisição HTTP; usa req.params.id e req.session.usuario.
+   * @param {import('express').Response} res - Resposta HTTP; redireciona conforme o resultado.
+   * @returns {Promise<void>} Não retorna valor; encerra a requisição com um redirecionamento.
+   * @throws {Error} Repassado ao catch interno; não propaga para o middleware global.
    */
   async cancelar(req, res) {
     try {
@@ -51,7 +57,10 @@ const InscricaoController = {
   /**
    * Lista as inscrições do participante logado ("Minhas inscrições").
    * @async
-   * @throws {Error}
+   * @param {import('express').Request} req - Requisição HTTP; usa req.session.usuario.
+   * @param {import('express').Response} res - Resposta HTTP; renderiza a view de inscrições.
+   * @returns {Promise<void>} Não retorna valor; encerra a requisição renderizando uma view.
+   * @throws {Error} Repassado ao catch interno; não propaga para o middleware global.
    */
   async minhasInscricoes(req, res) {
     try {

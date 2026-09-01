@@ -88,7 +88,12 @@ const EventoController = {
     }
   },
 
-  /** Renderiza o formulário de criação de evento. */
+  /**
+   * Renderiza o formulário de criação de evento.
+   * @param {import('express').Request} req - Requisição HTTP.
+   * @param {import('express').Response} res - Resposta HTTP; renderiza o formulário vazio.
+   * @returns {void} Não retorna valor; encerra a requisição renderizando uma view.
+   */
   telaCriar(req, res) {
     res.render('eventos/form', { titulo: 'Novo evento', evento: null });
   },
@@ -97,6 +102,10 @@ const EventoController = {
    * Renderiza o formulário de edição, garantindo que o evento pertença
    * ao organizador logado.
    * @async
+   * @param {import('express').Request} req - Requisição HTTP; usa req.params.id e req.session.usuario.
+   * @param {import('express').Response} res - Resposta HTTP; renderiza o formulário preenchido.
+   * @returns {Promise<void>} Não retorna valor; encerra a requisição renderizando uma view ou redirecionando.
+   * @throws {Error} Repassado ao catch interno; não propaga para o middleware global.
    */
   async telaEditar(req, res) {
     try {
@@ -116,7 +125,10 @@ const EventoController = {
   /**
    * Cria um novo evento vinculado ao organizador logado.
    * @async
-   * @throws {Error}
+   * @param {import('express').Request} req - Requisição HTTP; usa req.body e req.session.usuario.
+   * @param {import('express').Response} res - Resposta HTTP; redireciona para o evento criado.
+   * @returns {Promise<void>} Não retorna valor; encerra a requisição com um redirecionamento.
+   * @throws {Error} Repassado ao catch interno; não propaga para o middleware global.
    */
   async criar(req, res) {
     try {
@@ -134,7 +146,10 @@ const EventoController = {
   /**
    * Atualiza um evento existente do organizador logado.
    * @async
-   * @throws {Error}
+   * @param {import('express').Request} req - Requisição HTTP; usa req.params.id, req.body e req.session.usuario.
+   * @param {import('express').Response} res - Resposta HTTP; redireciona conforme o resultado.
+   * @returns {Promise<void>} Não retorna valor; encerra a requisição com um redirecionamento.
+   * @throws {Error} Repassado ao catch interno; não propaga para o middleware global.
    */
   async atualizar(req, res) {
     try {
@@ -159,7 +174,10 @@ const EventoController = {
   /**
    * Remove um evento do organizador logado.
    * @async
-   * @throws {Error}
+   * @param {import('express').Request} req - Requisição HTTP; usa req.params.id e req.session.usuario.
+   * @param {import('express').Response} res - Resposta HTTP; redireciona para o painel.
+   * @returns {Promise<void>} Não retorna valor; encerra a requisição com um redirecionamento.
+   * @throws {Error} Repassado ao catch interno; não propaga para o middleware global.
    */
   async remover(req, res) {
     try {
@@ -176,7 +194,10 @@ const EventoController = {
   /**
    * Lista os participantes inscritos em um evento do organizador logado.
    * @async
-   * @throws {Error}
+   * @param {import('express').Request} req - Requisição HTTP; usa req.params.id e req.session.usuario.
+   * @param {import('express').Response} res - Resposta HTTP; renderiza a lista de inscritos.
+   * @returns {Promise<void>} Não retorna valor; encerra a requisição renderizando uma view ou redirecionando.
+   * @throws {Error} Repassado ao catch interno; não propaga para o middleware global.
    */
   async inscritos(req, res) {
     try {
